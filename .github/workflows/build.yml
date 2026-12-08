@@ -15,7 +15,9 @@ jobs:
           gradle-version: 8.7
       - run: gradle assembleDebug
         working-directory: ReplayBuffer
+      - run: find ReplayBuffer -name "*.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: ReplayBuffer-apk
-          path: ReplayBuffer/app/build/outputs/apk/debug/app-debug.apk
+          path: ReplayBuffer/**/*.apk
+          if-no-files-found: error
